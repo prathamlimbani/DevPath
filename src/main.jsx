@@ -65,6 +65,7 @@ const icons = [
   Cpu,
   Globe,
   git,
+  CodeXml,
 ];
 function Logo({ t }) {
   const I = icons[tracks.indexOf(t)];
@@ -553,7 +554,7 @@ function App() {
           <h2 className={home ? "" : "big"}>Learning paths</h2>
           {home && (
             <a href="#paths">
-              View all 12 <ArrowRight />
+              View all {tracks.length} <ArrowRight />
             </a>
           )}
         </div>
@@ -577,7 +578,7 @@ function App() {
         <div className="grid">
           {tracks
             .filter((t) => category === "All paths" || t.group === category)
-            .slice(0, home && category === "All paths" ? 6 : 12)
+            .slice(0, home && category === "All paths" ? 6 : tracks.length)
             .map((t) => (
               <a
                 className="card"

@@ -9,8 +9,8 @@ import sqlite from "sql.js";
 import handler from "./api/app.js";
 
 test("every chapter has unique choices and a complete lesson", () => {
-  assert.equal(tracks.length, 12);
-  assert.equal(lessons.length, 76);
+  assert.equal(tracks.length, 13);
+  assert.equal(lessons.length, 88);
   assert.equal(tasks.length, 12);
   assert.equal(new Set(lessons.map((l) => l.id)).size, lessons.length);
   for (const l of lessons) {
